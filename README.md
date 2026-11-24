@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rightway Packaging Industries — Website
 
-## Getting Started
+Next.js 16 (App Router, Cache Components) · Tailwind CSS v4 · GSAP + ScrollTrigger · Lenis · React Three Fiber.
+Plan and client checklist live in [`../docs`](../docs).
 
-First, run the development server:
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env         # fill SMTP_* and MAIL_TO; without them forms log leads to the console
+npm run dev                  # http://localhost:3000
+npm run build && npm start   # production check
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | Where |
+|---|---|
+| All text, numbers, contacts, machines, clients | `content/*.ts` — edit here, never inside components |
+| Design tokens (colours, type scale, buttons) | `app/globals.css` — use `t-display / t-h1 / t-h2 / t-h3 / t-h4 / t-lead / t-body / t-small / t-eyebrow` |
+| Page sections | `components/sections/` |
+| Hero carton video | `components/sections/HeroVideo.tsx`, files in `public/videos/hero-carton-*` (1080 desktop / 720 mobile, WebM + MP4, poster + still). To swap the film, re-export with a pure-white background and keep the same file names |
+| 3D carton (no longer used in the hero) | `components/three/` (artwork drawn in `cartonTextures.ts`) |
+| Scroll reveals | add `data-reveal`, `data-reveal-stagger`, `data-split`, `data-count`, `data-parallax` to any element; each page ends with `<PageReveals />` |
+| Forms + validation | `components/forms/ContactForm.tsx`, `lib/forms.ts` (shared client/server schema), `app/api/*`, SMTP mail in `lib/email.ts` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Replacing images when the client sends originals
 
-## Learn More
+Current images are cropped out of the client's PDF brochure by `scripts/extract_brochure_assets.py`.
+To replace one, drop the new file at the **same path** in `public/` (e.g. `public/images/machines/komori-press.webp`) —
+no code change needed. New images: add the file, then reference it from the matching `content/*.ts` entry.
 
-To learn more about Next.js, take a look at the following resources:
+- Client logos: `public/logos/clients/<key>.png` (keys listed in `content/clients.ts`)
+- Certificates: `public/logos/certs/`
+- Accessories photo: after replacing, remove `imageContain: true` in `content/services.ts`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Search the code for `TODO(client)` to find every detail still awaiting client confirmation.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy (Vercel)
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Import the repo in Vercel, framework preset **Next.js**.
+2. Add env vars from `.env.example` (SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, MAIL_FROM_NAME, MAIL_TO).
+3. Add domain `rightwaypack.com`. Check existing MX records first so the client's email keeps working.

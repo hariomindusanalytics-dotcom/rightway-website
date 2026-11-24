@@ -1,26 +1,361 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ------------------------------------------------------------------
+   Rightway design tokens
+   Brand colours sampled from the logo: navy #003058, leaf green #7AB800
+   ------------------------------------------------------------------ */
+@theme {
+  --color-navy-950: #031426;
+  --color-navy-900: #05213f;
+  --color-navy-800: #003058;
+  --color-navy-700: #0b3f70;
+  --color-navy-600: #1b5189;
+  --color-navy-500: #3a6ea8;
+  --color-navy-200: #c6d5e6;
+  --color-navy-100: #e3ebf4;
+  --color-navy-50: #f1f5fa;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-leaf-800: #3f6300;
+  --color-leaf-700: #4e7a00;
+  --color-leaf-600: #659a00;
+  --color-leaf-500: #7ab800;
+  --color-leaf-400: #95cc2c;
+  --color-leaf-200: #d4ebaa;
+  --color-leaf-100: #ecf6d9;
+  --color-leaf-50: #f6fbec;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-ink: #0b1b2e;
+  --color-body: #475569;
+  --color-muted: #7b8898;
+  --color-line: #e3e8ef;
+  --color-paper: #f6f8fa;
+  --color-cream: #fafaf7;
+
+  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Crisp, print-like corners: cards & images use 2xl, icon tiles & inputs use xl/lg. Pills stay rounded-full. */
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.25rem;
+  --radius-2xl: 0.375rem;
+  --radius-3xl: 0.5rem;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --shadow-card: 0 1px 2px rgb(11 27 46 / 0.04), 0 8px 24px -8px rgb(11 27 46 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(11 27 46 / 0.04), 0 24px 48px -16px rgb(0 48 88 / 0.22);
+
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-marquee-reverse: marquee-reverse var(--marquee-duration, 40s) linear infinite;
+
+  @keyframes marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @keyframes marquee-reverse {
+    from { transform: translate3d(-50%, 0, 0); }
+    to { transform: translate3d(0, 0, 0); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: #ffffff;
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5 {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  ::selection {
+    background: var(--color-leaf-200);
+    color: var(--color-navy-900);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-leaf-500);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Lenis */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: hidden; }
+}
+
+/* ------------------------------------------------------------------
+   Typography scale (fluid). Use these classes everywhere — no ad-hoc sizes.
+   ------------------------------------------------------------------ */
+@layer components {
+  .t-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.6rem, 1rem + 4.6vw, 5.25rem); /* keeps "Packaging that" on one line from 1024px up */
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    color: var(--color-ink);
+  }
+  .t-h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--color-ink);
+  }
+  .t-h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.875rem, 1.25rem + 2.4vw, 3.125rem);
+    line-height: 1.12;
+    letter-spacing: -0.028em;
+    color: var(--color-ink);
+  }
+  .t-h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.5rem);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+  }
+  .t-h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+  .t-lead {
+    font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+    line-height: 1.65;
+    color: var(--color-body);
+  }
+  .t-body { font-size: 1rem; line-height: 1.7; color: var(--color-body); }
+  .t-small { font-size: 0.875rem; line-height: 1.6; color: var(--color-body); }
+  .t-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-leaf-700);
+  }
+  .t-eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-leaf-500);
+  }
+  .t-eyebrow.on-dark { color: var(--color-leaf-400); }
+
+  /* Highlight word inside headings */
+  .hl { color: var(--color-navy-800); }
+  .hl-leaf { color: var(--color-leaf-600); }
+
+  /* Layout */
+  .container-x {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) { .container-x { padding-inline: 2rem; } }
+  @media (min-width: 1024px) { .container-x { padding-inline: 2.5rem; } }
+
+  .section-y { padding-block: clamp(4.5rem, 3rem + 6vw, 8.5rem); }
+
+  /* Buttons */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    height: 3.25rem;
+    padding-inline: 1.625rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    transition: background-color 0.35s var(--ease-out-expo), color 0.35s var(--ease-out-expo),
+      box-shadow 0.35s var(--ease-out-expo), border-color 0.35s var(--ease-out-expo),
+      transform 0.35s var(--ease-out-expo);
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-sm { height: 2.75rem; padding-inline: 1.25rem; font-size: 0.875rem; }
+  .btn-primary { background: var(--color-navy-800); color: #fff; }
+  .btn-primary:hover { background: var(--color-navy-900); box-shadow: var(--shadow-lift); }
+  .btn-leaf { background: var(--color-leaf-500); color: var(--color-navy-900); }
+  .btn-leaf:hover { background: var(--color-leaf-400); box-shadow: 0 18px 40px -16px rgb(122 184 0 / 0.65); }
+  .btn-outline {
+    background: transparent;
+    color: var(--color-navy-800);
+    box-shadow: inset 0 0 0 1.5px var(--color-navy-200);
+  }
+  .btn-outline:hover { box-shadow: inset 0 0 0 1.5px var(--color-navy-800); background: var(--color-navy-50); }
+  .btn-ghost-light {
+    background: rgb(255 255 255 / 0.08);
+    color: #fff;
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.28);
+  }
+  .btn-ghost-light:hover { background: rgb(255 255 255 / 0.16); }
+  .btn .btn-icon {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-right: -0.875rem;
+    border-radius: 999px;
+    background: var(--color-leaf-500);
+    color: var(--color-navy-900);
+    transition: transform 0.45s var(--ease-out-expo);
+  }
+  .btn-leaf .btn-icon { background: var(--color-navy-800); color: #fff; }
+  .btn:hover .btn-icon { transform: translateX(3px) rotate(-45deg); }
+
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--color-navy-800);
+  }
+  .link-arrow svg { transition: transform 0.4s var(--ease-out-expo); }
+  .link-arrow:hover svg { transform: translateX(4px); }
+
+  /* Header navigation */
+  .nav-link {
+    position: relative;
+    padding: 0.5rem 0.875rem;
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-ink);
+    transition: color 0.3s;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.875rem;
+    right: 0.875rem;
+    bottom: 0.2rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-leaf-500);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  .nav-link:hover, .nav-link.is-active { color: var(--color-navy-800); }
+  .nav-link:hover::after, .nav-link.is-active::after { transform: scaleX(1); transform-origin: left; }
+
+  /* Cards & surfaces */
+  .card {
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-2xl); /* same crisp corner as images */
+    box-shadow: var(--shadow-card);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    height: 2rem;
+    padding-inline: 0.875rem;
+    border-radius: 999px;
+    background: var(--color-navy-50);
+    color: var(--color-navy-800);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  /* Finish cards: a light sweep on hover — gold for foil, white gloss for coatings */
+  .finish-sheen {
+    position: absolute;
+    inset: -20%;
+    background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.65) 50%, transparent 65%);
+    transform: translateX(-70%);
+    pointer-events: none;
+    mix-blend-mode: soft-light;
+  }
+  .finish-card[data-effect="foil"] .finish-sheen {
+    background: linear-gradient(115deg, transparent 35%, rgb(255 214 120 / 0.75) 50%, transparent 65%);
+    mix-blend-mode: overlay;
+  }
+  .finish-card:hover .finish-sheen {
+    transform: translateX(70%);
+    transition: transform 1.1s var(--ease-out-expo);
+  }
+  .finish-card[data-effect="emboss"]:hover img { filter: contrast(1.08) drop-shadow(0 6px 10px rgb(0 0 0 / 0.08)); }
+
+  /* Dieline-style dashed background grid */
+  .bg-dieline {
+    background-image:
+      linear-gradient(to right, rgb(0 48 88 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(0 48 88 / 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* Fades the edges of horizontally scrolling rows */
+  .mask-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+}
+
+/* Elements that animate in are hidden only when JS + motion are available,
+   so content is never lost if scripts fail. */
+html.js-motion [data-reveal],
+html.js-motion [data-reveal-stagger] > * { opacity: 0; }
+html.js-motion [data-split] { visibility: hidden; }
+/* Stat cartons are laid flat by GSAP before they show, so the folded default never flashes. */
+html.js-motion [data-carton] { visibility: hidden; }
+/* Keep descenders visible inside SplitText line masks */
+.split-line-mask { padding-bottom: 0.12em; margin-bottom: -0.12em; }
+
+/* Preloader: hidden on repeat visits / no-JS; CSS failsafe removes it if scripts stall (after the ~4s intro). */
+html.intro-seen .preloader { display: none; }
+.preloader { animation: preloader-failsafe 0.6s 7s forwards; }
+@keyframes preloader-failsafe { to { opacity: 0; visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader { display: none; }
+  html.js-motion [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .animate-marquee, .animate-marquee-reverse { animation-play-state: paused; }
 }
