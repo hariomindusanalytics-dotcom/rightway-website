@@ -50,7 +50,7 @@ export const contact = {
   ],
   emails: [
     { label: "rightwayprint@gmail.com", href: "mailto:rightwayprint@gmail.com" },
-    { label: "salesrightway77@gmail.com", href: "mailto:salesrightway77@gmail.com" },
+    { label: "sales@rightwaypack.com", href: "mailto:sales@rightwaypack.com" },
   ],
   // TODO(client): confirm WhatsApp number.
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "919979860325",
@@ -78,7 +78,7 @@ export const contact = {
 export const director = {
   name: "Rajendrasinh Zala",
   role: "Founder & Managing Director",
-  image: "/images/people/director.webp",
+  image: "/images/people/rajendrasinh-zala.webp",
   quote:
     "Packaging is more than just a product. It is a commitment to quality, trust, and long-term relationships.",
   message: [
@@ -121,9 +121,9 @@ export const journey = [
     icon: "printer",
   },
   {
-    year: "2026",
+    year: "2027",
     title: "Accessories Packaging",
-    text: "Supply of accessories packaging: stretch film, Alu-Alu film, shrink film and strapping rolls.",
+    text: "Supply of accessories packaging: stretch film, shrink film and strapping rolls.",
     icon: "layers",
   },
 ] as const;

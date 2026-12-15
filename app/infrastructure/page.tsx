@@ -23,7 +23,7 @@ export default function InfrastructurePage() {
         eyebrow="Infrastructure"
         title={<>World-class machines. <span className="hl">Under one roof.</span></>}
         lead={`${totalMachines} machines from ${machineBrands.length} global brands, covering printing, coating, die-cutting, folding, gluing and finishing at our Changodar plant.`}
-        image="/images/machines/komori-press.webp"
+        image="/images/machines/komori-lithrone.webp"
         imageAlt="Komori offset press at Rightway"
       />
 
@@ -74,7 +74,8 @@ export default function InfrastructurePage() {
               bottom-up because the caption spans the full width. From sm the original 16:9 / 21:9 layout applies. */}
           <div data-reveal="scale" className="relative flex min-h-[18rem] items-end overflow-hidden rounded-2xl bg-navy-50 sm:aspect-[16/9] sm:min-h-0 lg:aspect-[21/9]">
             <div data-parallax="0.1" className="absolute inset-[-12%_0]">
-              <Image src="/images/machines/komori-press-wide.webp" alt="Komori press line on the Rightway shop floor" fill sizes="100vw" className="object-cover" />
+              {/* Same 4:3 client photo as the hero; the wide frame crops it to the middle of the press line. */}
+              <Image src="/images/machines/komori-lithrone.webp" alt="Komori press line on the Rightway shop floor" fill sizes="100vw" className="object-cover" />
             </div>
             <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/40 to-transparent sm:bg-gradient-to-r sm:from-navy-950/75 sm:via-navy-950/25" />
             <div className="relative max-w-lg p-8 lg:p-12">

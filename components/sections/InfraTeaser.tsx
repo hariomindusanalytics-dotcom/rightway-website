@@ -12,7 +12,7 @@ export function InfraTeaser() {
         <div className="order-2 lg:order-1">
           <div data-reveal="scale" className="relative aspect-[5/4] overflow-hidden rounded-2xl bg-navy-50">
             <div data-parallax="0.08" className="absolute inset-[-10%_0]">
-              <Image src="/images/machines/komori-press.webp" alt="Komori multi-colour offset press at Rightway" fill
+              <Image src="/images/machines/komori-lithrone.webp" alt="Komori multi-colour offset press at Rightway" fill
                 sizes="(min-width:1024px) 560px, 100vw" className="object-cover" />
             </div>
             <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-2xl bg-white/90 p-4 backdrop-blur-md">

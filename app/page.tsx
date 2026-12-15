@@ -7,7 +7,6 @@ import { Journey } from "@/components/sections/Journey";
 import { InfraTeaser } from "@/components/sections/InfraTeaser";
 import { ProcessTimeline } from "@/components/sections/ProcessTimeline";
 import { Certifications } from "@/components/sections/Certifications";
-import { ClientsMarquee } from "@/components/sections/ClientsMarquee";
 import { DirectorQuote } from "@/components/sections/DirectorQuote";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageReveals } from "@/components/motion/PageReveals";
@@ -24,7 +23,6 @@ export default function HomePage() {
       <ProcessTimeline />
       <Journey />
       <Certifications />
-      <ClientsMarquee />
       <DirectorQuote />
       <CtaBand />
       <PageReveals />

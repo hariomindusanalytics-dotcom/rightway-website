@@ -82,7 +82,14 @@ export function Footer() {
         {/* Stacked below lg (three items don't fit one row on tablets). In the row layout the extra right padding
             keeps "Privacy Policy" clear of the floating WhatsApp button until the page is wide enough. */}
         <div className="container-x flex flex-col items-start justify-between gap-3 py-6 text-[0.8125rem] text-white/50 lg:flex-row lg:items-center lg:pr-24 min-[1400px]:pr-10">
-          <p>© <CopyrightYear /> {company.name}. All rights reserved.</p>
+          <div>
+            <p>© <CopyrightYear /> {company.name}. All rights reserved.</p>
+            <p className="mt-1 text-navy-100 lg:whitespace-nowrap">
+              Website designed by{" "}
+              <a href="https://www.indaswebstudio.com/" target="_blank" rel="nofollow noopener"
+                className="py-1 font-semibold text-leaf-400 underline underline-offset-4">Indas Web Studio</a>
+            </p>
+          </div>
           <p className="font-display font-medium text-white/70">{company.motto}</p>
           <Link href="/privacy-policy" className="transition-colors hover:text-white">Privacy Policy</Link>
         </div>

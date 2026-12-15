@@ -29,7 +29,7 @@ export default function AboutPage() {
         imageAlt="Rightway Packaging Industries headquarters building"
       />
       <StatsBand />
-      <AboutIntro withLink={false} image={{ src: "/images/machines/komori-press.webp", alt: "Komori offset press on the Rightway shop floor" }} />
+      <AboutIntro withLink={false} image={{ src: "/images/machines/komori-lithrone.webp", alt: "Komori offset press on the Rightway shop floor" }} />
 
       <section className="section-y bg-paper">
         <div className="container-x">

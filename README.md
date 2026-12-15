@@ -27,10 +27,10 @@ npm run build && npm start   # production check
 ## Replacing images when the client sends originals
 
 Current images are cropped out of the client's PDF brochure by `scripts/extract_brochure_assets.py`.
-To replace one, drop the new file at the **same path** in `public/` (e.g. `public/images/machines/komori-press.webp`) —
-no code change needed. New images: add the file, then reference it from the matching `content/*.ts` entry.
+To replace one, save the new file under a **new file name** in `public/` and update the path where it is referenced
+(`content/*.ts` or the component). Don't overwrite a file at the same path: browsers and the `/_next/image` cache keep
+serving the old picture for that URL, so the change doesn't show up for people who have already visited.
 
-- Client logos: `public/logos/clients/<key>.png` (keys listed in `content/clients.ts`)
 - Certificates: `public/logos/certs/`
 - Accessories photo: after replacing, remove `imageContain: true` in `content/services.ts`
 

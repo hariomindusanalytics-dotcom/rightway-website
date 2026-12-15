@@ -80,16 +80,13 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <div className="container-x">
             <SectionHeading align="center" eyebrow={s.variants.title} title={<>Choose the <span className="hl">right format.</span></>} />
             {variantAspect ? (
-              // Photo cards; flex-wrap + justify-center keeps a short last row centred.
+              // Photo cards with a description, three across at most so the text keeps a readable width;
+              // flex-wrap + justify-center keeps a short last row centred.
               <ul data-reveal-stagger="scale" className="mx-auto mt-12 flex max-w-6xl flex-wrap justify-center gap-4">
                 {s.variants.items.map((v) => (
                   <li
                     key={v.name}
-                    className={`card group overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:border-leaf-400 ${
-                      variantAspect === "square"
-                        ? "w-[calc(50%_-_0.5rem)] lg:w-[calc(25%_-_0.75rem)]"
-                        : "w-full sm:w-[calc(50%_-_0.5rem)] lg:w-[calc((100%_-_2rem)/3)]"
-                    }`}
+                    className="card group w-full overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:border-leaf-400 sm:w-[calc(50%_-_0.5rem)] lg:w-[calc((100%_-_2rem)/3)]"
                   >
                     <div className={`relative overflow-hidden border-b border-line bg-white ${variantAspect === "square" ? "aspect-square" : "aspect-[3/2]"}`}>
                       {v.image ? (
@@ -97,7 +94,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                           src={v.image}
                           alt={`${v.name} sample`}
                           fill
-                          sizes={variantAspect === "square" ? "(min-width:1024px) 290px, 50vw" : "(min-width:1024px) 380px, (min-width:640px) 50vw, 100vw"}
+                          sizes="(min-width:1024px) 380px, (min-width:640px) 50vw, 100vw"
                           className="object-cover transition-transform duration-[1.2s] group-hover:scale-105"
                         />
                       ) : (
@@ -106,7 +103,10 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                         </span>
                       )}
                     </div>
-                    <p className="px-5 py-4 font-display text-sm font-semibold text-ink">{v.name}</p>
+                    <div className="px-6 pb-6 pt-5">
+                      <h3 className="t-h4">{v.name}</h3>
+                      {v.text && <p className="t-small mt-2">{v.text}</p>}
+                    </div>
                   </li>
                 ))}
               </ul>
